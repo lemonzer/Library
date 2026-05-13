@@ -7,7 +7,7 @@
   </head>
 
   <body>
-    <button popovertarget="form">Open dialog</button>
+    <button popovertarget="form">Enter book info</button>
     <dialog id="form" popover>
   <p>
     <label for="title">Title:</label>
@@ -40,7 +40,8 @@
       
 const myLibrary = [];      
 
-function Book(title, author, pages, option, id) {
+class Book {
+constructor(title, author, pages, option, id) {
 
   if (!new.target) {
     throw Error("You must use the 'new' operator to call the constructor");
@@ -51,7 +52,7 @@ function Book(title, author, pages, option, id) {
   this.option = option;
   this.id = id;
   };
-
+}
 
 
 
@@ -70,7 +71,9 @@ function Book(title, author, pages, option, id) {
       if (input1 !== "" && input2 !== "" && input3 !== "" && !sameTitle) {
       myLibrary.push(new Book(input1, input2, input3, input4, input5));
       }
+      
       displayArray();
+      
   }
 
     function displayArray () {
